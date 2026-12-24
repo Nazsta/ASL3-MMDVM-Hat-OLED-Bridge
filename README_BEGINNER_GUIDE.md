@@ -7,6 +7,22 @@ This guide and automated setup script build on top of an already-working 64-bit 
 3. **DVSwitch Mode Switcher** installed to switch modes and talkgroups on your existing DVSwitch node, from [firealarmss's DVSwitch Mode Switcher Repository](https://github.com/firealarmss/dvswitch_mode_switcher).
 
 
+## Hardware Used & Important Modem Selection Warning
+
+To help you compare your setup with mine, I have included the exact specification sheet for the radio hat used to build and test this project in this repository: **[AURSINC MMDVM HAT.pdf](./AURSINC%20MMDVM%20HAT.pdf)**.
+
+### My Reference Hardware Setup
+* **Board:** AURSINC MMDVM Duplex / Dual Hat (with built-in 0.96" I2C OLED display)
+* **WPSD Palisade Radio/Modem Type Selected:** `MMDVM_HS_Dual_Hat (DB9MAT, DF2ET & DO7EN) for Pi (GPIO)`
+* **Interface:** Raspberry Pi GPIO UART (`/dev/ttyAMA0`) + I2C OLED (`/dev/i2c-1`)
+
+### Important: Using a Different MMDVM Hat or Modem
+Because **Script 1 (`01_harvest_wpsd_palisade.sh`)** harvests your working `MMDVM-Host.ini` and `MMDVM-Display.ini` directly from your temporary **WPSD Palisade** SD card, **you must configure WPSD Palisade for your exact board before harvesting the files**:
+
+1. **Select Your Exact Modem Type in WPSD Palisade:** If you are using a simplex (single-hat) board, a different duplex hat revision, a Zumspot, or a USB MMDVM modem instead of the AURSINC Dual Hat, choose the matching modem type in the WPSD Palisade configuration screen and verify that your radio keys up and communicates cleanly on WPSD Palisade *before* running Script 1.
+2. **Verify Your Display Type:** If your board uses a different screen (e.g., Nextion, HD44780, or a different OLED controller) or has no screen at all, configure that in WPSD Palisade first—`MMDVM-Display.ini` will automatically carry those exact display settings over to your ASL3 card.
+3. **USB vs. GPIO Modems:** If your MMDVM modem connects via **USB** (`/dev/ttyUSB0` or `/dev/ttyACM0`) rather than the Raspberry Pi **GPIO** pins (`/dev/ttyAMA0`), you do not need to worry about GPIO UART conflicts, as `MMDVM-Host.ini` will already point to your USB serial port.
+
 
 
 # Beginner's Step-by-Step Guide: Local MMDVM Hat + OLED Screen on ASL3 (64-Bit)
