@@ -1,3 +1,14 @@
+## Prerequisites (Must Be Installed First)
+
+This guide and automated setup script build on top of an already-working 64-bit ASL3 + DVSwitch station. Before starting, ensure you already have:
+
+1. **A registered AllStarLink v3 (ASL3) node** running on a 64-bit Raspberry Pi 4.
+2. **DVSwitch Server** configured with an existing private USRP node (e.g., node `1883` / `1999`), following [VALER24's ASL3 + DVSwitch Install Guide](https://github.com/VALER24/allstar-shari-dvswitch-install-guide).
+3. **DVSwitch Mode Switcher** installed to switch modes and talkgroups on your existing DVSwitch node, from [firealarmss's DVSwitch Mode Switcher Repository](https://github.com/firealarmss/dvswitch_mode_switcher).
+
+
+
+
 # Beginner's Step-by-Step Guide: Local MMDVM Hat + OLED Screen on ASL3 (64-Bit)
 
 Welcome! If you are new to Linux, SSH, AllStarLink v3 (ASL3), or DVSwitch, this guide was written specifically for you. Every concept is explained in plain English, and every command is provided ready to copy and paste.
@@ -33,3 +44,5 @@ This method lets you mount an **MMDVM Dual Hat (with a 0.96" OLED screen)** dire
   * [`IMPORTANT_READ_FIRST_SCRIPT_PERMISSIONS.md`](./IMPORTANT_READ_FIRST_SCRIPT_PERMISSIONS.md)
   * [`01_harvest_wpsd_palisade.sh`](./01_harvest_wpsd_palisade.sh)
   * [`02_install_asl3_mmdvm_hat.sh`](./02_install_asl3_mmdvm_hat.sh)
+
+NAZSTA - M7AGK TGIF786
