@@ -1,0 +1,35 @@
+# Beginner's Step-by-Step Guide: Local MMDVM Hat + OLED Screen on ASL3 (64-Bit)
+
+Welcome! If you are new to Linux, SSH, AllStarLink v3 (ASL3), or DVSwitch, this guide was written specifically for you. Every concept is explained in plain English, and every command is provided ready to copy and paste.
+
+> **Important Note Before Running the `.sh` Scripts:** Please read **[`IMPORTANT_READ_FIRST_SCRIPT_PERMISSIONS.md`](./IMPORTANT_READ_FIRST_SCRIPT_PERMISSIONS.md)** first so you know how to enable execute permissions (`chmod +x`) and avoid Windows Notepad line-ending issues.
+
+For the full, illustrated manual with plain-English explanations, port maps, and a troubleshooting checklist, open:
+* **[`ASL3_WPSD_Palisade_Beginner_Complete_Manual.pdf`](./ASL3_WPSD_Palisade_Beginner_Complete_Manual.pdf)**
+
+*(If you already know Linux and just want the concise command reference sheet, see [`README.md`](./README.md) and [`ASL3_WPSD_Palisade_MMDVM_Hat_Complete_Guide.pdf`](./ASL3_WPSD_Palisade_MMDVM_Hat_Complete_Guide.pdf)).*
+
+---
+
+## What This Project Does (In Plain English)
+
+Normally, if you want to talk into your AllStarLink node and DVSwitch bridge using a DMR handheld radio (like a Baofeng DM-32UV, Anytone, or TYT), people tell you to buy a **second Raspberry Pi** to run a hotspot.
+
+This method lets you mount an **MMDVM Dual Hat (with a 0.96" OLED screen)** directly on top of your **existing ASL3 Raspberry Pi 4** so one single Pi handles everything:
+1. Your **DMR Handheld Radio** talks over RF to the **MMDVM Hat** on your Pi.
+2. Your **OLED Screen** lights up and shows your callsign, frequencies, and active TalkGroup.
+3. A tiny local bridge hands your voice into a **private AllStar node (`1911`)**, which connects directly to your **main AllStar node (`41387`)** and your **existing DVSwitch / DVS Mode Switcher node (`1883`)**.
+4. You keep your DMR radio parked on **one single channel** (e.g., TG 786, Slot 2) and use **DVS Mode Switcher** to hop across DMR, YSF, D-Star, P25, and NXDN seamlessly!
+
+---
+
+## What You Need Before Starting
+
+* **Hardware:** Raspberry Pi 4 (running 64-bit ASL3 / Debian 13 Trixie) + GPIO MMDVM Dual Hat with 0.96" OLED display + DMR handheld radio.
+* **SD Cards:**
+  1. Your existing working **ASL3 SD card** (make a backup clone first!).
+  2. One spare **SD card** (8GB or larger) to temporarily boot **WPSD Palisade (64-bit)**.
+* **Scripts & Warning Guide in This Repo:**
+  * [`IMPORTANT_READ_FIRST_SCRIPT_PERMISSIONS.md`](./IMPORTANT_READ_FIRST_SCRIPT_PERMISSIONS.md)
+  * [`01_harvest_wpsd_palisade.sh`](./01_harvest_wpsd_palisade.sh)
+  * [`02_install_asl3_mmdvm_hat.sh`](./02_install_asl3_mmdvm_hat.sh)
