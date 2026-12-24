@@ -1,3 +1,13 @@
+## Prerequisites (Must Be Installed First)
+
+This guide and automated setup script build on top of an already-working 64-bit ASL3 + DVSwitch station. Before starting, ensure you already have:
+
+1. **A registered AllStarLink v3 (ASL3) node** running on a 64-bit Raspberry Pi 4.
+2. **DVSwitch Server** configured with an existing private USRP node (e.g., node `1883` / `1999`), following [VALER24's ASL3 + DVSwitch Install Guide](https://github.com/VALER24/allstar-shari-dvswitch-install-guide).
+3. **DVSwitch Mode Switcher** installed to switch modes and talkgroups on your existing DVSwitch node, from [firealarmss's DVSwitch Mode Switcher Repository](https://github.com/firealarmss/dvswitch_mode_switcher).
+
+
+
 # ASL3 + WPSD Palisade 64-Bit Local RF MMDVM Hat & OLED Bridge
 
 A complete, plug-and-play method for running a GPIO MMDVM Dual Hat (with a working 0.96" I2C OLED display) directly on a **64-bit AllStarLink v3 (ASL3 / Debian Trixie)** Raspberry Pi alongside an existing DVSwitch / TGIF / DVS Mode Switcher bridge—without needing a second Raspberry Pi or compiling broken legacy 32-bit `ArduiPi_OLED` libraries.
